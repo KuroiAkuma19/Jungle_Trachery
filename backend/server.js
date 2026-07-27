@@ -208,3 +208,6 @@ const PORT = process.env.PORT || 3005;
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Backend server running on port ${PORT}`);
 });
+
+// Export the Express API for Vercel
+module.exports = app;
