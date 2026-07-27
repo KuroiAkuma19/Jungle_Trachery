@@ -14,8 +14,6 @@ const io = new Server(server, {
   },
 });
 
-// In-memory state
-// rooms = { roomCode: { isPublic: boolean, players: [{ id, name, role, x, y, isDead }], state: 'LOBBY' | 'PLAYING' } }
 const rooms = {};
 
 app.get('/', (req, res) => {
@@ -26,7 +24,6 @@ app.get('/health', (req, res) => {
   res.json({ ok: true });
 });
 
-// Helper to generate a 4-6 letter code
 function generateRoomCode() {
   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   let result = '';
@@ -77,7 +74,6 @@ io.on('connection', (socket) => {
     socket.join(roomCode);
     callback({ success: true, roomCode });
     
-    // Notify others in room
     io.to(roomCode).emit('roomUpdate', { players: rooms[roomCode].players });
     console.log(`${name} joined room ${roomCode}`);
   });
@@ -97,28 +93,22 @@ io.on('connection', (socket) => {
       if (playerIndex !== -1 && room.players[playerIndex].isHost) {
         room.state = 'PLAYING';
         
-        // Assign roles (1 Impostor, rest Crewmates)
-        // If testing alone, give a 50/50 chance to be Crewmate to allow testing tasks.
         const impostorIndex = room.players.length === 1 
           ? (Math.random() > 0.5 ? 0 : -1) 
           : Math.floor(Math.random() * room.players.length);
         
         room.players.forEach((p, idx) => {
           p.role = (idx === impostorIndex) ? 'MONSTER' : 'ARCHAEOLOGIST';
-          // Initial spawn positions (Base Camp center is x:2000, y:2000)
           p.x = 1950 + (idx * 40);
           p.y = 2000;
-          // Assign tasks
           p.tasks = [];
           if (p.role === 'ARCHAEOLOGIST') {
             const allTasks = ['runes', 'vines', 'fuel', 'scan', 'idol', 'crystal', 'map'];
-            // shuffle and pick 6
             const shuffled = allTasks.sort(() => 0.5 - Math.random());
             p.tasks = shuffled.slice(0, 6).map(id => ({ id, completed: false }));
           }
         });
 
-        // Setup Task Tracking (6 tasks per crewmate)
         const numCrewmates = room.players.filter(p => p.role === 'ARCHAEOLOGIST').length;
         room.totalTasks = numCrewmates * 6;
         room.completedTasks = 0;
@@ -136,7 +126,6 @@ io.on('connection', (socket) => {
       if (player) {
         player.x = x;
         player.y = y;
-        // Broadcast to everyone else in the room
         socket.to(roomCode).emit('playerMoved', { id: socket.id, x, y, flipX });
       }
     }
@@ -165,10 +154,9 @@ io.on('connection', (socket) => {
       
       if (killer && killer.role === 'MONSTER' && target && target.role === 'ARCHAEOLOGIST' && !target.isDead) {
         
-        // Cooldown check (10 seconds)
         const now = Date.now();
         if (killer.lastKillTime && (now - killer.lastKillTime < 10000)) {
-          return; // Too soon
+          return;
         }
 
         killer.lastKillTime = now;
@@ -176,7 +164,6 @@ io.on('connection', (socket) => {
 
         io.to(roomCode).emit('playerKilled', { targetId, killerId: socket.id, x: target.x, y: target.y });
 
-        // Check Impostor win condition (Living Crewmates <= Living Impostors)
         const livingCrewmates = room.players.filter(p => p.role === 'ARCHAEOLOGIST' && !p.isDead).length;
         const livingImpostors = room.players.filter(p => p.role === 'MONSTER' && !p.isDead).length;
 
@@ -190,7 +177,6 @@ io.on('connection', (socket) => {
 
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.id}`);
-    // Remove player from any rooms they were in
     for (const roomCode in rooms) {
       const room = rooms[roomCode];
       const playerIndex = room.players.findIndex(p => p.id === socket.id);
@@ -199,14 +185,14 @@ io.on('connection', (socket) => {
         room.players.splice(playerIndex, 1);
         
         if (room.players.length === 0) {
-          delete rooms[roomCode]; // Clean up empty room
+          delete rooms[roomCode];
         } else {
           if (wasHost) {
-            room.players[0].isHost = true; // Assign new host
+            room.players[0].isHost = true;
           }
           io.to(roomCode).emit('roomUpdate', { players: room.players });
         }
-        break; // Assume a socket is only in one room at a time
+        break;
       }
     }
   });
@@ -217,5 +203,4 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`Backend server running on port ${PORT}`);
 });
 
-// Export the Express API for Vercel
 module.exports = app;

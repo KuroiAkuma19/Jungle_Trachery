@@ -6,7 +6,7 @@ export default function CrystalTask({ onComplete, onClose }) {
   const containerRef = useRef(null);
 
   const handlePointerMove = (e) => {
-    // Increase cleanliness when pointer moves over the crystal
+    
     if (e.buttons > 0 || e.type === 'touchmove') {
       setCleanliness(prev => {
         const next = prev + 1;
@@ -19,7 +19,7 @@ export default function CrystalTask({ onComplete, onClose }) {
   };
 
   const getCrystalColor = () => {
-    // Transitions from dull gray to bright cyan based on cleanliness
+    
     const r = Math.floor(100 - cleanliness);
     const g = Math.floor(100 + (cleanliness * 1.55));
     const b = Math.floor(100 + (cleanliness * 1.55));

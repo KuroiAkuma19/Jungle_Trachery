@@ -9,26 +9,31 @@ Navigate the treacherous labyrinthine facility in the jungle, complete your task
 - **Monster Tunnels:** Fast-travel via hidden tunnels (Vents) to ambush Archaeologists.
 
 ## Running Locally
-1. Start the Backend:
+1. Backend:
    ```bash
    cd backend
    npm install
    npm start
    ```
-2. Start the Frontend:
+2. Frontend:
    ```bash
    cd frontend
    npm install
    npm run dev
    ```
 
-## Deploying
-Frontend: deploy the `frontend` folder to Vercel with build command `npm run build` and output directory `dist`.
+## Deployment
+Frontend: deploy the `frontend` folder to Vercel.
 
-Backend: deploy the `backend` folder to Render with start command `npm start`.
+Set these values in Vercel:
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Environment Variable: `VITE_BACKEND_URL=https://your-render-service.onrender.com`
 
-Set `VITE_BACKEND_URL` in Vercel to your Render backend URL, for example `https://your-service.onrender.com`.
+Backend: deploy the `backend` folder to Render.
 
-## Render Deployment
-Deploy the whole app as a single Render web service using the included [render.yaml](render.yaml).
-Render should use `backend` as the root directory, run `npm run build:frontend` before start, and then `npm start`.
+Set these values in Render:
+- Start Command: `npm start`
+- Environment Variable: `PORT` is handled by Render automatically
+
+The frontend should point to the Render URL and the backend should expose `/` and `/health`.

@@ -7,7 +7,6 @@
   position: relative;
 }
 
-/* Glass panel for UI containers */
 .glass-panel {
   background: var(--glass-bg);
   backdrop-filter: blur(16px);
@@ -21,7 +20,6 @@
   animation: fadeIn 0.5s ease-out;
 }
 
-/* Base Inputs */
 .input-field {
   width: 100%;
   padding: 16px 20px;
@@ -44,7 +42,6 @@
   color: var(--text-muted);
 }
 
-/* Buttons */
 .btn {
   width: 100%;
   padding: 16px;
@@ -94,7 +91,6 @@
   letter-spacing: -1px;
 }
 
-/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px) scale(0.95); }
   to { opacity: 1; transform: translateY(0) scale(1); }

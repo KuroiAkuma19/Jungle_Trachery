@@ -11,7 +11,7 @@ export default function RuneTask({ onComplete }) {
     { id: '4', color: '#ffff00', symbol: '☥' },
   ];
 
-  // Randomize right side
+  
   const [rightRunes] = useState([...runes].sort(() => Math.random() - 0.5));
 
   const handleStart = (rune) => {
@@ -38,7 +38,7 @@ export default function RuneTask({ onComplete }) {
       <h3 style={{ color: '#fff', textAlign: 'center', marginBottom: '20px' }}>Connect the Ancient Runes</h3>
       
       <div style={{ display: 'flex', justifyContent: 'space-between', height: '300px' }}>
-        {/* Left Side */}
+        {}
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           {runes.map(rune => (
             <div 
@@ -56,7 +56,7 @@ export default function RuneTask({ onComplete }) {
           ))}
         </div>
 
-        {/* Right Side */}
+        {}
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           {rightRunes.map(rune => (
             <div 

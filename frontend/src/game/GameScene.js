@@ -238,7 +238,7 @@ export default class GameScene extends Phaser.Scene {
       });
 
       if (foundVentObj && foundVentObj.ventId !== this.currentNearbyVent?.id) {
-        // Collect all destinations in this network
+        
         const destinations = this.ventZones.getChildren()
           .filter(v => v.networkName === foundVentObj.networkName && v.ventId !== foundVentObj.ventId)
           .map(v => ({ id: v.ventId, name: v.roomName }));
@@ -261,38 +261,38 @@ export default class GameScene extends Phaser.Scene {
 
     this.walls = this.physics.add.staticGroup();
     
-    // Define Floor Plan Boxes {minX, maxX, minY, maxY}
+    
     const floorPlan = [
-      // Base Camp
+      
       {minX: 1600, maxX: 2400, minY: 600, maxY: 1200},
-      // Supply Cache
+      
       {minX: 1600, maxX: 2400, minY: 2800, maxY: 3400},
       
-      // Right Wing
-      {minX: 2400, maxX: 2800, minY: 800, maxY: 1000}, // corridor from Base Camp right
-      {minX: 2800, maxX: 3200, minY: 800, maxY: 1400}, // Temple
-      {minX: 3200, maxX: 3600, minY: 1200, maxY: 1400}, // corridor from Temple right
-      {minX: 3400, maxX: 3800, minY: 1400, maxY: 2200}, // Tomb
-      {minX: 3000, maxX: 3400, minY: 2000, maxY: 2200}, // corridor left from Tomb
-      {minX: 2800, maxX: 3200, minY: 2200, maxY: 2800}, // Signal Tower
-      {minX: 2400, maxX: 2800, minY: 2600, maxY: 2800}, // corridor from Signal to Supply Cache
       
-      // Central Spine
-      {minX: 1900, maxX: 2100, minY: 1200, maxY: 2800}, // Main vertical corridor
+      {minX: 2400, maxX: 2800, minY: 800, maxY: 1000}, 
+      {minX: 2800, maxX: 3200, minY: 800, maxY: 1400}, 
+      {minX: 3200, maxX: 3600, minY: 1200, maxY: 1400}, 
+      {minX: 3400, maxX: 3800, minY: 1400, maxY: 2200}, 
+      {minX: 3000, maxX: 3400, minY: 2000, maxY: 2200}, 
+      {minX: 2800, maxX: 3200, minY: 2200, maxY: 2800}, 
+      {minX: 2400, maxX: 2800, minY: 2600, maxY: 2800}, 
       
-      // Left Wing
-      {minX: 1200, maxX: 1600, minY: 800, maxY: 1000}, // corridor from Base Camp left
-      {minX: 800,  maxX: 1200, minY: 800, maxY: 1400}, // Crash Site
-      {minX: 800,  maxX: 1000, minY: 1400, maxY: 1800}, // corridor down from Crash Site
-      {minX: 400,  maxX: 1000, minY: 1800, maxY: 2600}, // Ancient Engine
-      {minX: 800,  maxX: 1000, minY: 2600, maxY: 3000}, // corridor down from Engine
-      {minX: 800,  maxX: 1400, minY: 3000, maxY: 3400}, // Shaman's Hut
-      {minX: 1400, maxX: 1600, minY: 3200, maxY: 3400}, // corridor right from Hut to Supply Cache
       
-      // Middle Left
-      {minX: 1000, maxX: 1400, minY: 2000, maxY: 2200}, // corridor right from Engine
-      {minX: 1400, maxX: 1800, minY: 1800, maxY: 2400}, // Crystal Cave
-      {minX: 1800, maxX: 1900, minY: 2000, maxY: 2200}, // short corridor from Cave to Central Spine
+      {minX: 1900, maxX: 2100, minY: 1200, maxY: 2800}, 
+      
+      
+      {minX: 1200, maxX: 1600, minY: 800, maxY: 1000}, 
+      {minX: 800,  maxX: 1200, minY: 800, maxY: 1400}, 
+      {minX: 800,  maxX: 1000, minY: 1400, maxY: 1800}, 
+      {minX: 400,  maxX: 1000, minY: 1800, maxY: 2600}, 
+      {minX: 800,  maxX: 1000, minY: 2600, maxY: 3000}, 
+      {minX: 800,  maxX: 1400, minY: 3000, maxY: 3400}, 
+      {minX: 1400, maxX: 1600, minY: 3200, maxY: 3400}, 
+      
+      
+      {minX: 1000, maxX: 1400, minY: 2000, maxY: 2200}, 
+      {minX: 1400, maxX: 1800, minY: 1800, maxY: 2400}, 
+      {minX: 1800, maxX: 1900, minY: 2000, maxY: 2200}, 
     ];
 
     const cellSize = 100;
@@ -316,7 +316,7 @@ export default class GameScene extends Phaser.Scene {
         }
       }
     }
-    // The walls were already setup above
+    
     
     const boundsThickness = 500;
     this.add.tileSprite(width / 2, boundsThickness / 2, width, boundsThickness, 'jungle_canopy').setDepth(10).setTint(0x446644);
@@ -364,7 +364,7 @@ export default class GameScene extends Phaser.Scene {
       zone.taskId = taskId;
     };
 
-    // Tasks
+    
     createTask(700, 2200, 0xffff00, 'Fuel', 'fuel');
     createTask(2000, 900, 0xffa500, 'Map', 'map');
     createTask(3000, 1100, 0x00ffff, 'Runes', 'runes');
@@ -373,7 +373,7 @@ export default class GameScene extends Phaser.Scene {
     createTask(1600, 2100, 0x00ffff, 'Crystal', 'crystal');
     createTask(1000, 1100, 0x00ff00, 'Vines', 'vines');
 
-    // Hidden Tunnels (Vents)
+    
     this.ventZones = this.physics.add.group();
 
     const createVent = (x, y, id, room, networkName) => {
@@ -387,17 +387,17 @@ export default class GameScene extends Phaser.Scene {
       zone.y = y;
     };
 
-    // West Network
+    
     createVent(1000, 1200, 'vent_w1', 'Crash Site', 'West');
     createVent(700, 2300, 'vent_w2', 'Ancient Engine', 'West');
     createVent(1100, 3100, 'vent_w3', 'Shaman\'s Hut', 'West');
 
-    // East Network
+    
     createVent(3000, 1200, 'vent_e1', 'Temple', 'East');
     createVent(3600, 1900, 'vent_e2', 'Tomb', 'East');
     createVent(3000, 2600, 'vent_e3', 'Signal Tower', 'East');
 
-    // Central Network
+    
     createVent(2000, 1000, 'vent_c1', 'Base Camp', 'Central');
     createVent(1600, 2200, 'vent_c2', 'Crystal Cave', 'Central');
     createVent(2000, 3000, 'vent_c3', 'Supply Cache', 'Central');

@@ -6,13 +6,18 @@ import Game from './components/Game';
 import './App.css';
 
 function App() {
-  const [gameState, setGameState] = useState('MENU'); // MENU, LOBBY, PLAYING
+  const [gameState, setGameState] = useState('MENU'); 
   const [playerName, setPlayerName] = useState('');
   const [roomCode, setRoomCode] = useState('');
   const [players, setPlayers] = useState([]);
 
   useEffect(() => {
     socket.connect();
+
+    const handleConnectError = () => {
+      console.error('Unable to connect to the backend. Check VITE_BACKEND_URL on Vercel.');
+      alert('Backend connection failed. Set VITE_BACKEND_URL on Vercel to your Render URL and redeploy.');
+    };
 
     socket.on('roomUpdate', (data) => {
       setPlayers(data.players);
@@ -23,9 +28,12 @@ function App() {
       setGameState('PLAYING');
     });
 
+    socket.on('connect_error', handleConnectError);
+
     return () => {
       socket.off('roomUpdate');
       socket.off('gameStarted');
+      socket.off('connect_error', handleConnectError);
       socket.disconnect();
     };
   }, []);
@@ -36,7 +44,7 @@ function App() {
         setPlayerName(name);
         setRoomCode(response.roomCode);
         setGameState('LOBBY');
-        // also get initial room info
+        
         socket.emit('getRoomInfo', response.roomCode, (info) => {
           setPlayers(info.players);
         });

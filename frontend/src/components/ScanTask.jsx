@@ -13,7 +13,7 @@ export default function ScanTask({ onComplete }) {
         }
         return prev + 1;
       });
-    }, 100); // 10 seconds total
+    }, 100); 
 
     return () => clearInterval(timer);
   }, [onComplete]);
@@ -22,7 +22,7 @@ export default function ScanTask({ onComplete }) {
     <div style={{ width: '400px', height: '400px', background: '#000', padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
       <h3 style={{ color: '#0ff', marginBottom: '20px' }}>Scanning Ancient Artifact...</h3>
       
-      {/* Scanner visuals */}
+      {}
       <div style={{ width: '200px', height: '200px', border: '2px solid #0ff', borderRadius: '50%', position: 'relative', overflow: 'hidden' }}>
         <div style={{
           position: 'absolute',

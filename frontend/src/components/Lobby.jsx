@@ -40,7 +40,7 @@ export default function Lobby({ roomCode, players, playerName }) {
           </div>
         ))}
         
-        {/* Empty slots */}
+        {}
         {Array.from({ length: Math.max(0, 10 - players.length) }).map((_, i) => (
           <div key={`empty-${i}`} className="player-card" style={{ opacity: 0.3, borderStyle: 'dashed' }}>
             <div className="player-avatar" style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.2)' }}></div>

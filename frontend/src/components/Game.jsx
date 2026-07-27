@@ -19,7 +19,7 @@ export default function Game({ roomCode, players, playerName }) {
   const [completedTasks, setCompletedTasks] = useState([]);
   const [globalTaskProgress, setGlobalTaskProgress] = useState(0);
   const [killTarget, setKillTarget] = useState(null);
-  const [killCooldown, setKillCooldown] = useState(10); // Start with 10s cooldown
+  const [killCooldown, setKillCooldown] = useState(10); 
   
   const me = players.find(p => p.name === playerName);
 
@@ -67,7 +67,7 @@ export default function Game({ roomCode, players, playerName }) {
 
     const handleGameOver = (data) => {
       alert(`Game Over! ${data.winner} won by ${data.reason}`);
-      window.location.reload(); // Simple reset for now
+      window.location.reload(); 
     };
 
     window.addEventListener('resize', handleResize);
@@ -91,7 +91,7 @@ export default function Game({ roomCode, players, playerName }) {
   const handleUseTask = () => {
     if (nearbyTask && !completedTasks.includes(nearbyTask)) {
       setActiveTask(nearbyTask);
-      // Disable phaser input when task is open
+      
       if (gameRef.current && gameRef.current.scene.scenes[0]) {
         gameRef.current.scene.scenes[0].input.keyboard.enabled = false;
       }
@@ -114,7 +114,7 @@ export default function Game({ roomCode, players, playerName }) {
   const handleKill = () => {
     if (killTarget && killCooldown === 0) {
       socket.emit('killPlayer', { roomCode, targetId: killTarget });
-      setKillCooldown(10); // 10 second cooldown
+      setKillCooldown(10); 
     }
   };
 
@@ -131,7 +131,7 @@ export default function Game({ roomCode, players, playerName }) {
     setShowVentMenu(false);
   };
 
-  // Cooldown timer
+  
   useEffect(() => {
     let timer = null;
     if (killCooldown > 0) {
@@ -152,7 +152,7 @@ export default function Game({ roomCode, players, playerName }) {
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <div id="phaser-container" style={{ width: '100%', height: '100%' }}></div>
       
-      {/* UI Overlay */}
+      {}
       <div style={{ 
         position: 'absolute', 
         top: 20, 
@@ -171,7 +171,7 @@ export default function Game({ roomCode, players, playerName }) {
           <p style={{ margin: 0, fontSize: '18px', opacity: 0.8 }}>Room: {roomCode}</p>
         </div>
 
-        {/* Global Task Progress Bar */}
+        {}
         <div style={{ width: '300px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
             <span style={{ fontSize: '14px', fontWeight: 'bold' }}>Total Tasks Completed</span>
@@ -187,7 +187,7 @@ export default function Game({ roomCode, players, playerName }) {
         </div>
       </div>
 
-      {/* USE Button */}
+      {}
       {canUseTask && (
         <button 
           className="btn btn-primary"
@@ -207,7 +207,7 @@ export default function Game({ roomCode, players, playerName }) {
         </button>
       )}
 
-      {/* KILL Button */}
+      {}
       {me?.role === 'MONSTER' && (
         <button 
           className="btn btn-danger"
@@ -229,7 +229,7 @@ export default function Game({ roomCode, players, playerName }) {
         </button>
       )}
 
-      {/* TUNNEL Button */}
+      {}
       {canTunnel && (
         <button 
           className="btn btn-secondary"
@@ -249,7 +249,7 @@ export default function Game({ roomCode, players, playerName }) {
         </button>
       )}
 
-      {/* Task Modal Overlay */}
+      {}
       {activeTask && (
         <div style={{
           position: 'absolute',
@@ -279,7 +279,7 @@ export default function Game({ roomCode, players, playerName }) {
         </div>
       )}
 
-      {/* Vent Selection Menu Overlay */}
+      {}
       {showVentMenu && nearbyVent && (
         <div style={{
           position: 'absolute',
