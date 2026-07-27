@@ -18,6 +18,14 @@ const io = new Server(server, {
 // rooms = { roomCode: { isPublic: boolean, players: [{ id, name, role, x, y, isDead }], state: 'LOBBY' | 'PLAYING' } }
 const rooms = {};
 
+app.get('/', (req, res) => {
+  res.send('Jungle Treachery backend is running');
+});
+
+app.get('/health', (req, res) => {
+  res.json({ ok: true });
+});
+
 // Helper to generate a 4-6 letter code
 function generateRoomCode() {
   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';

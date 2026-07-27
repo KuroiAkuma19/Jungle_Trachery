@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: jungle-treachery
+    env: node
+    rootDir: backend
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production

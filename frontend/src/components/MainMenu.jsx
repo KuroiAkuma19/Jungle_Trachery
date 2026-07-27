@@ -4,7 +4,7 @@ import { Users, UserPlus, Play } from 'lucide-react';
 export default function MainMenu({ onCreateRoom, onJoinRoom }) {
   const [name, setName] = useState('');
   const [roomCode, setRoomCode] = useState('');
-  const [view, setView] = useState('MAIN'); // MAIN, JOIN
+  const [view, setView] = useState('MAIN'); 
 
   const [publicRooms, setPublicRooms] = useState([]);
 
@@ -20,7 +20,7 @@ export default function MainMenu({ onCreateRoom, onJoinRoom }) {
 
   const handleCreateClick = () => {
     if (!name.trim()) return alert('Please enter a name');
-    onCreateRoom(name, true); // true for public room
+    onCreateRoom(name, true); 
   };
 
   const handleJoinSubmit = () => {
